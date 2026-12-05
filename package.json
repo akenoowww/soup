@@ -1,0 +1,26 @@
+{
+  "name": "trysoup-directory",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/pack.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.5",
+    "@fontsource-variable/geist-mono": "^5.2.5",
+    "fuse.js": "^7.5.0",
+    "gsap": "^3.15.1",
+    "lucide-preact": "^0.511.0",
+    "preact": "^10.26.4"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.2",
+    "fflate": "^0.8.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2"
+  }
+}

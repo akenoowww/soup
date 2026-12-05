@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore every project in plain language — what each one does, who it is for, and what you can use today.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+    window.__SITE_DATA_PROMISE__ = fetch('./site.json', { cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(
+        function (data) { return { ok: true, data: data }; },
+        function (err) { return { ok: false, error: err }; }
+      );
+  </script>
+  <title>Project Directory</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect width='24' height='24' fill='%23c0512d'/%3E%3Crect x='2' y='2' width='20' height='2' fill='%23e07b4f'/%3E%3Crect x='6' y='6' width='5' height='5' fill='%23f6f6f5'/%3E%3Crect x='13' y='6' width='5' height='5' fill='%23f6f6f5' opacity='.55'/%3E%3Crect x='6' y='13' width='5' height='5' fill='%23f6f6f5' opacity='.55'/%3E%3Crect x='13' y='13' width='5' height='5' fill='%23f6f6f5'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>
+    <div style="max-width:42rem;margin:3rem auto;padding:1.5rem;font-family:system-ui,sans-serif;border:1px solid #cfcfcb;">
+      <h1>JavaScript required</h1>
+      <p>Enable JavaScript to load the project directory from <code>./site.json</code>.</p>
+    </div>
+  </noscript>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
